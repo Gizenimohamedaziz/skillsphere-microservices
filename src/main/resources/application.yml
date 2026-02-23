@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: api_gateway
+
+  cloud:
+    gateway:
+      routes:
+
+        - id: blog
+          uri: lb://BLOG-SERVICE
+          predicates:
+            - Path=/articles/**
+
+        - id: formation
+          uri: lb://FORMATION-SERVICE
+          predicates:
+            - Path=/formations/**
+
+        - id: reclamation
+          uri: lb://RECLAMATION-SERVICE
+          predicates:
+            - Path=/reclamations/**
+
+        - id: evenement
+          uri: lb://EVENEMENT-SERVICE
+          predicates:
+            - Path=/evenements/**
+        - id: competence
+          uri: lb://COMPETENCE-SERVICE
+          predicates:
+            - Path=/competences/**
